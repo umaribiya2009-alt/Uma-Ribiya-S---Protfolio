@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uma Ribiya S | Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0e14;
+    --surface:#12161f;
+    --surface-2:#171c27;
+    --line:#232938;
+    --text:#e9ecf1;
+    --text-dim:#8b93a3;
+    --accent:#59d9c5;
+    --accent-soft:rgba(89,217,197,0.12);
+    --amber:#ffb454;
+    --radius:8px;
+    --display:'Space Grotesk', sans-serif;
+    --body:'IBM Plex Sans', sans-serif;
+    --mono:'JetBrains Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  ::selection{background:var(--accent-soft); color:var(--text);}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+
+  .wrap{max-width:1040px; margin:0 auto; padding:0 32px;}
+  @media (max-width:600px){ .wrap{padding:0 20px;} }
+
+  /* nav */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(11,14,20,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .navbar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 0;
+  }
+  .logo{font-family:var(--display); font-weight:700; font-size:17px;}
+  .logo span{color:var(--accent);}
+  nav.links{display:flex; gap:30px;}
+  nav.links a{font-size:14px; color:var(--text-dim); font-weight:500;}
+  nav.links a:hover{color:var(--text);}
+  @media (max-width:720px){ nav.links{display:none;} }
+  .resume-btn{
+    font-family:var(--body);
+    font-size:13.5px; font-weight:600;
+    padding:9px 18px;
+    background:var(--accent);
+    color:#0b0e14;
+    border-radius:var(--radius);
+  }
+
+  /* hero */
+  #home{
+    padding:96px 0 84px;
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:52px;
+    align-items:center;
+  }
+  @media (max-width:800px){
+    #home{grid-template-columns:1fr; padding:64px 0 56px; text-align:left;}
+  }
+  .hero-kicker{
+    font-family:var(--mono); font-size:13px; color:var(--accent);
+    margin:0 0 16px;
+  }
+  #home h1{
+    font-family:var(--display);
+    font-size:clamp(38px,5vw,58px);
+    font-weight:700;
+    line-height:1.06;
+    margin:0 0 22px;
+    letter-spacing:-0.01em;
+  }
+  .code-block{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    max-width:480px;
+    margin-bottom:30px;
+  }
+  .code-block .bar{
+    display:flex; gap:6px;
+    padding:10px 14px;
+    background:var(--surface-2);
+    border-bottom:1px solid var(--line);
+  }
+  .code-block .bar span{width:9px; height:9px; border-radius:50%; background:var(--line);}
+  .code-block pre{
+    margin:0; padding:18px 20px;
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--text-dim);
+    overflow-x:auto;
+  }
+  .code-block .kw{color:#c586c0;}
+  .code-block .key{color:#9cdcfe;}
+  .code-block .str{color:var(--accent);}
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--body); font-size:14.5px; font-weight:600;
+    padding:12px 22px; border-radius:var(--radius);
+    border:1px solid var(--line);
+  }
+  .btn.primary{background:var(--accent); color:#0b0e14; border-color:var(--accent);}
+  .btn.ghost{color:var(--text);}
+  .btn.ghost:hover{border-color:var(--accent); color:var(--accent);}
+
+  .hero-photo{display:flex; justify-content:center;}
+  .hero-photo .frame{
+    width:280px; height:280px; border-radius:50%;
+    overflow:hidden;
+    border:2px solid var(--line);
+    box-shadow:0 0 0 10px var(--surface), 0 0 60px rgba(89,217,197,0.08);
+  }
+  .hero-photo img{width:100%; height:100%; object-fit:cover;}
+  @media (max-width:800px){
+    .hero-photo{margin-top:8px;}
+    .hero-photo .frame{width:200px; height:200px;}
+  }
+
+  .scroll-hint{
+    text-align:center; padding-bottom:20px;
+    font-family:var(--mono); font-size:12px; color:var(--text-dim);
+  }
+
+  /* section shared */
+  section{padding:76px 0; border-top:1px solid var(--line);}
+  .eyebrow{font-family:var(--mono); font-size:12.5px; color:var(--accent); margin:0 0 12px;}
+  h2{font-family:var(--display); font-size:28px; font-weight:700; margin:0 0 28px;}
+
+  #about p{color:var(--text-dim); max-width:66ch; font-size:15.5px;}
+
+  /* skills */
+  .skill-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:16px;
+  }
+  @media (max-width:640px){ .skill-grid{grid-template-columns:repeat(2,1fr);} }
+  .skill-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 14px;
+    text-align:center;
+  }
+  .skill-card img{width:36px; height:36px; margin:0 auto 12px;}
+  .skill-card span{font-size:13px; color:var(--text-dim); font-weight:500;}
+  .stat-line{
+    margin-top:26px;
+    font-family:var(--mono); font-size:13px; color:var(--text-dim);
+    border-left:2px solid var(--accent); padding-left:14px;
+  }
+  .stat-line b{color:var(--accent);}
+
+  /* experience */
+  .tl-item{
+    position:relative; padding-left:28px; padding-bottom:34px;
+    border-left:1px solid var(--line);
+  }
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:''; position:absolute; left:-6px; top:2px;
+    width:10px; height:10px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--accent);
+  }
+  .tl-item .role{font-family:var(--display); font-weight:600; font-size:17px;}
+  .tl-item .org{font-family:var(--mono); font-size:12.5px; color:var(--accent); margin:5px 0 2px;}
+  .tl-item .when{font-family:var(--mono); font-size:11.5px; color:var(--text-dim); margin-bottom:12px;}
+  .tl-item ul{margin:0; padding-left:18px; color:var(--text-dim); font-size:14.5px;}
+  .tl-item ul li{margin-bottom:6px;}
+
+  /* projects */
+  .project-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  @media (max-width:680px){ .project-grid{grid-template-columns:1fr;} }
+  .project-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:24px;
+  }
+  .project-card h3{font-family:var(--display); font-size:17px; margin:0 0 10px;}
+  .project-card .stack{font-family:var(--mono); font-size:11.5px; color:var(--accent); margin-bottom:10px;}
+  .project-card p, .project-card ul{color:var(--text-dim); font-size:14px; margin:0; padding-left:0; list-style:none;}
+  .project-card ul li{margin-bottom:6px; padding-left:14px; position:relative;}
+  .project-card ul li::before{content:'—'; position:absolute; left:0; color:var(--accent);}
+
+  /* publications */
+  .pub-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px 24px;
+  }
+  .pub-card .tag{
+    display:inline-block; font-family:var(--mono); font-size:11px; color:var(--amber);
+    border:1px solid var(--amber); border-radius:4px; padding:3px 8px; margin-bottom:12px;
+  }
+  .pub-card h3{font-family:var(--display); font-size:16.5px; margin:0 0 8px;}
+  .pub-card p{color:var(--text-dim); font-size:14.5px; margin:0;}
+
+  /* contact */
+  .contact-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  @media (max-width:680px){ .contact-grid{grid-template-columns:1fr;} }
+  .contact-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px; font-size:14px;
+  }
+  .contact-card .label{font-family:var(--mono); font-size:11.5px; color:var(--text-dim); margin-bottom:8px;}
+  .contact-card a{color:var(--text); font-weight:500;}
+  .contact-card a:hover{color:var(--accent);}
+
+  footer{
+    padding:28px 0; text-align:center;
+    font-family:var(--mono); font-size:12px; color:var(--text-dim);
+    border-top:1px solid var(--line);
+  }
+  footer a{color:var(--accent);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap navbar">
+    <div class="logo">uma<span>.</span>dev</div>
+    <nav class="links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="resume-btn" href="Uma-Ribiya-Resume.pdf" download>Resume</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="home" style="border-top:none;">
+    <div>
+      <p class="hero-kicker">// portfolio</p>
+      <h1>Uma Ribiya S</h1>
+      <div class="code-block">
+        <div class="bar"><span></span><span></span><span></span></div>
+        <pre><span class="kw">const</span> student = {
+  name: <span class="str">"Uma Ribiya S"</span>,
+  role: <span class="str">"CS &amp; Design Student"</span>,
+  focus: <span class="str">"Java · Python · Data Structures"</span>,
+  based: <span class="str">"Chennai, India"</span>
+}</pre>
+      </div>
+      <div class="cta-row">
+        <a class="btn primary" href="Uma-Ribiya-Resume.pdf" download>Download Resume</a>
+        <a class="btn ghost" href="#projects">View Projects</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="frame"><img src="profile.jpg" alt="Uma Ribiya S"></div>
+    </div>
+  </section>
+
+  <div class="scroll-hint">↓ Scroll Down</div>
+
+  <section id="about">
+    <p class="eyebrow">01 / about</p>
+    <h2>Summary</h2>
+    <p>I'm a third-year Computer Science and Design student with a strong grip on Java, Python, and data structures, and a growing interest in web development. I like taking problems apart — whether that's a coding challenge, a research question, or a hardware build — and putting together a working solution, with 400+ problems solved on LeetCode along the way.</p>
+  </section>
+
+  <section id="skills">
+    <p class="eyebrow">02 / skills</p>
+    <h2>Technical Skills</h2>
+    <div class="skill-grid">
+      <div class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java"><span>Java</span></div>
+      <div class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python"><span>Python</span></div>
+      <div class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="C"><span>C</span></div>
+      <div class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL"><span>MySQL</span></div>
+      <div class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML"><span>HTML</span></div>
+      <div class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS"><span>CSS</span></div>
+      <div class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" style="filter:invert(1);"><span>GitHub</span></div>
+      <div class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VS Code"><span>VS Code</span></div>
+    </div>
+    <p class="stat-line">Data Structures &amp; OOPS &nbsp;·&nbsp; <b>400+</b> problems solved on LeetCode</p>
+  </section>
+
+  <section id="experience">
+    <p class="eyebrow">03 / experience</p>
+    <h2>Work Experience</h2>
+
+    <div class="tl-item">
+      <div class="role">Data Analyst Intern</div>
+      <div class="org">SkillNexis</div>
+      <div class="when">07/2026 – 08/2026 · Remote</div>
+      <ul>
+        <li>Completed a 6-week online Data Analyst internship covering data analysis, cleaning, visualization, and reporting.</li>
+        <li>Strengthened analytical, problem-solving, and data interpretation skills through hands-on tasks.</li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <div class="role">Java Programming Intern</div>
+      <div class="org">InternPe</div>
+      <div class="when">01/2026 – 02/2026 · Remote, India</div>
+      <ul>
+        <li>Completed a 4-week intensive internship focused on Java programming fundamentals and hands-on application development.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="projects">
+    <p class="eyebrow">04 / projects</p>
+    <h2>Projects</h2>
+    <div class="project-grid">
+      <div class="project-card">
+        <h3>Job Portal Search System</h3>
+        <div class="stack">Java · HTML · CSS · MySQL</div>
+        <p>Web-based job portal streamlining recruitment for job seekers and employers, with secure authentication, job posting and management, search, and application tracking.</p>
+      </div>
+      <div class="project-card">
+        <h3>Fire Fighting Robot Using Arduino</h3>
+        <div class="stack">Arduino · Flame Sensors · DC Motors</div>
+        <p>Autonomous robot that detects fire with flame sensors, navigates to the source using DC motors, and activates a water pump to extinguish it.</p>
+      </div>
+      <div class="project-card">
+        <h3>Personal Portfolio</h3>
+        <div class="stack">HTML · CSS · JavaScript</div>
+        <p>Responsive personal portfolio site showcasing skills, projects, certifications, and contact information.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="publications">
+    <p class="eyebrow">05 / publications</p>
+    <h2>Publications</h2>
+    <div class="pub-card">
+      <span class="tag">patent</span>
+      <h3>Arduino-Based Fire Fighting Robot</h3>
+      <p>Developed an Arduino-based fire-fighting robot that detects fire using flame sensors and automatically extinguishes it using a water pump, enhancing fire safety through autonomous operation.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <p class="eyebrow">06 / contact</p>
+    <h2>Get in Touch</h2>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="label">email</div>
+        <a href="mailto:umaribiya2009@gmail.com">umaribiya2009@gmail.com</a>
+      </div>
+      <div class="contact-card">
+        <div class="label">phone</div>
+        <a href="tel:+918925120613">+91 89251 20613</a>
+      </div>
+      <div class="contact-card">
+        <div class="label">linkedin</div>
+        <a href="https://www.linkedin.com/in/uma-ribiya-42317b328" target="_blank" rel="noopener">/in/uma-ribiya</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>© 2026 Uma Ribiya S. All Rights Reserved.</footer>
+
+</body>
+</html>
